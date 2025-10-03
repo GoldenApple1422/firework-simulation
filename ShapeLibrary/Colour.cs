@@ -1,3 +1,4 @@
+namespace ShapeLib;
 public struct Colour
 {
     public int Red { get; }
@@ -11,7 +12,7 @@ public struct Colour
         if (red > maxVal || red < minVal) isOutOfRange = true;
         if (green > maxVal || green < minVal) isOutOfRange = true;
         if (blue > maxVal || blue < minVal) isOutOfRange = true;
-        if(isOutOfRange)throw new ArgumentException($"Value must be between {minVal} and {maxVal}");
+        if (isOutOfRange) throw new ArgumentException($"Value must be between {minVal} and {maxVal}");
 
         Red = red;
         Green = green;
@@ -43,7 +44,7 @@ public struct Colour
     {
         return c1.Red == c2.Red && c1.Green == c2.Green && c1.Blue == c2.Blue;
     }
-     public static bool operator !=(Colour c1, Colour c2)
+    public static bool operator !=(Colour c1, Colour c2)
     {
         return c1.Red == c2.Red && c1.Green == c2.Green && c1.Blue == c2.Blue;
     }

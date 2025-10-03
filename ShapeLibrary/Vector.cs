@@ -1,3 +1,4 @@
+namespace ShapeLib;
 public struct Vector
 {
     public float X { get; }

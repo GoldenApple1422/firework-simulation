@@ -1,5 +1,6 @@
 namespace ShapeLibraryTests;
 
+using ShapeLib;
 [TestClass]
 public sealed class ColourTest
 {
