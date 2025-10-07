@@ -1,12 +1,14 @@
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("ShapeLibraryTests")]
 namespace ShapeLib;
+
 internal class Circle : ICircle
 {
-    public readonly float  X;
+    public readonly float X;
     public readonly float Y;
-    private readonly float Points = 200;
+    public float Points { get; set; } = 200;
     public float Radius { get; }
     public Colour Colour { get; }
-    public Vector Center{ get; }
+    public Vector Center { get; }
     private List<Vector> _vertices;
     public List<Vector> Vertices
     {
@@ -19,8 +21,8 @@ internal class Circle : ICircle
             _vertices = new List<Vector>();
             for (int i = 0; i < Points; i++)
             {
-                double x = X + (Radius * Math.Acos(i * (2 * Math.PI) / Points));
-                double y = Y + (Radius * Math.Asin(i * (2 * Math.PI) / Points));
+                double x = X + (Radius * Math.Cos(i * (2 * Math.PI) / Points));
+                double y = Y + (Radius * Math.Sin(i * (2 * Math.PI) / Points));
                 _vertices.Add(new Vector((float)x, (float)y));
             }
             return _vertices;

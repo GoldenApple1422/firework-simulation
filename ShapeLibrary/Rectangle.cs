@@ -1,5 +1,7 @@
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("ShapeLibraryTests")]
 namespace ShapeLib;
-public class Rectangle : IRectangle
+
+internal class Rectangle : IRectangle
 {
     public float X { get; }
     public float Y { get; }
@@ -7,7 +9,8 @@ public class Rectangle : IRectangle
     public float Height { get; }
     public Colour Colour { get; }
     private List<Vector> _vertices;
-    public List<Vector> Vertices {
+    public List<Vector> Vertices
+    {
         get
         {
             if (_vertices != null)
