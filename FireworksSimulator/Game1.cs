@@ -26,8 +26,8 @@ public class Game1 : Game
     private RenderTarget2D _renderTarget;
     private Screen _screen;
     private ShapesFactory _factory;
-    private Color _backgroundColor = Color.White; 
-    
+    private Color _backgroundColor = Color.White;
+    private Texture2D _rectangleImage;
     public Game1()
     {
         _graphics = new GraphicsDeviceManager(this);
@@ -52,12 +52,19 @@ public class Game1 : Game
         _renderTarget = new RenderTarget2D(GraphicsDevice, 800, 600);
         _screen = new Screen(_renderTarget, GraphicsDevice);
         _circleRadius = 50;
-        _circleColour = new Colour(200, 200, 200);
+        _circleColour = new Colour(32, 22, 176);
         _recWidth = 100;
-        _recHeight = 100;
-        _recColour = new Colour(150, 150, 150);
+        _recHeight = 150;
+        _rectangleImage = new Texture2D(GraphicsDevice, (int)_recWidth, (int)_recHeight);
+        _recColour = new Colour(52, 47, 112);
         _circles = new List<ICircle>();
         _rectangles = new List<IRectangle>();
+         Color[] colorData = new Color[(int)_recWidth * (int)_recHeight];
+
+        for (int i = 0; i < colorData.Length; i++)
+            colorData[i] = new Color(_recColour.Red, _recColour.Green, _recColour.Blue);
+
+        _rectangleImage.SetData(colorData);
         // TODO: use this.Content to load your game content here
     }
 
@@ -103,15 +110,17 @@ public class Game1 : Game
         _screen.Set();
         GraphicsDevice.Clear(_backgroundColor);
         _shapeRenderer.Begin();
-        foreach (IRectangle rec in _rectangles)
-        {
-            _shapeRenderer.DrawShape(rec);
-        }
         foreach (ICircle circle in _circles)
         {
             _shapeRenderer.DrawShape(circle);
         }
         _shapeRenderer.End();
+        _spriteBatch.Begin();
+         foreach (IRectangle rec in _rectangles)
+        {
+            _spriteBatch.Draw(_rectangleImage, new Vector2(rec.X, rec.Y), Color.White);
+        }
+        _spriteBatch.End();
         // TODO: Add your drawing code here
         _screen.UnSet();
         _screen.Present(_spriteRenderer);
