@@ -13,8 +13,9 @@ public class Game1 : Game
     private SpriteBatch _spriteBatch;
     private IShapesRenderer _shapeRenderer;
     private SpritesRenderer _spriteRenderer; 
-    private List<ICircle> _circles;
-    private List<IRectangle> _rectangles;
+    // private List<ICircle> _circles;
+    // private List<IRectangle> _rectangles;
+    private List<IShape> _shapes;
    
     private float _circleRadius;
     private Colour _circleColour;
@@ -27,7 +28,6 @@ public class Game1 : Game
     private Screen _screen;
     private ShapesFactory _factory;
     private Color _backgroundColor = Color.White;
-    private Texture2D _rectangleImage;
     public Game1()
     {
         _graphics = new GraphicsDeviceManager(this);
@@ -49,22 +49,16 @@ public class Game1 : Game
         _spriteBatch = new SpriteBatch(GraphicsDevice);
         _spriteRenderer = new SpritesRenderer(GraphicsDevice);
         _shapeRenderer = new ShapesRenderer(GraphicsDevice);
-        _renderTarget = new RenderTarget2D(GraphicsDevice, 800, 600);
+        _renderTarget = new RenderTarget2D(GraphicsDevice, 900, 800);
         _screen = new Screen(_renderTarget, GraphicsDevice);
         _circleRadius = 50;
         _circleColour = new Colour(32, 22, 176);
-        _recWidth = 100;
-        _recHeight = 150;
-        _rectangleImage = new Texture2D(GraphicsDevice, (int)_recWidth, (int)_recHeight);
-        _recColour = new Colour(52, 47, 112);
-        _circles = new List<ICircle>();
-        _rectangles = new List<IRectangle>();
-         Color[] colorData = new Color[(int)_recWidth * (int)_recHeight];
-
-        for (int i = 0; i < colorData.Length; i++)
-            colorData[i] = new Color(_recColour.Red, _recColour.Green, _recColour.Blue);
-
-        _rectangleImage.SetData(colorData);
+        _recWidth = 300;
+        _recHeight = 250;
+        _recColour = new Colour(32, 22, 176);
+        // _circles = new List<ICircle>();
+        // _rectangles = new List<IRectangle>();
+        _shapes = new List<IShape>();
         // TODO: use this.Content to load your game content here
     }
 
@@ -80,7 +74,7 @@ public class Game1 : Game
             var pos = _mouse.GetScreenPosition(_screen);
             if (pos != null)
             {
-               _circles.Add(_factory.CreateCircle(pos.Value.X, pos.Value.Y, _circleRadius, _circleColour)); 
+               _shapes.Add(_factory.CreateCircle(pos.Value.X, pos.Value.Y, _circleRadius, _circleColour)); 
             }
             
         }
@@ -90,15 +84,14 @@ public class Game1 : Game
             var pos = _mouse.GetScreenPosition(_screen);
             if (pos != null)
             {
-              _rectangles.Add(_factory.CreateRectangle(pos.Value.X, pos.Value.Y, _recWidth, _recHeight, _recColour));  
+              _shapes.Add(_factory.CreateRectangle(pos.Value.X, pos.Value.Y, _recWidth, _recHeight, _recColour));  
             }
             
         }
         if (_mouse.IsMiddleButtonClicked())
         {
             //clear shapes
-            _circles.Clear();
-            _rectangles.Clear();
+            _shapes.Clear();
         }
         // TODO: Add your update logic here
 
@@ -110,17 +103,11 @@ public class Game1 : Game
         _screen.Set();
         GraphicsDevice.Clear(_backgroundColor);
         _shapeRenderer.Begin();
-        foreach (ICircle circle in _circles)
+        foreach (IShape shape in _shapes)
         {
-            _shapeRenderer.DrawShape(circle);
+            _shapeRenderer.DrawShape(shape);
         }
         _shapeRenderer.End();
-        _spriteBatch.Begin();
-         foreach (IRectangle rec in _rectangles)
-        {
-            _spriteBatch.Draw(_rectangleImage, new Vector2(rec.X, rec.Y), Color.White);
-        }
-        _spriteBatch.End();
         // TODO: Add your drawing code here
         _screen.UnSet();
         _screen.Present(_spriteRenderer);

@@ -21,7 +21,7 @@ internal class Rectangle : IRectangle
             Vector v1 = new Vector(X, Y);
             Vector v2 = new Vector(X + Width, Y);
             Vector v3 = new Vector(X + Width, Y + Height);
-            Vector v4 = new Vector(X, Y + Width);
+            Vector v4 = new Vector(X, Y + Height);
             _vertices.Add(v1);
             _vertices.Add(v2);
             _vertices.Add(v3);

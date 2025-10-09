@@ -141,12 +141,12 @@ namespace DrawingLib.Graphics
             }
         }
         //Draw shape method that takes an IShape
-        public void DrawShape(IShape shape, float thickness = 0.8f)
+        public void DrawShape(IShape shape, float thickness = 100.0f)
         {
             DrawUnfilledShapes(shape, thickness);
 
         }
-        private void DrawUnfilledShapes(IShape shape, float thickness = 0.8f)
+        private void DrawUnfilledShapes(IShape shape, float thickness = 100.0f)
         {
             int points = shape.Vertices.Count;
 
@@ -172,7 +172,7 @@ namespace DrawingLib.Graphics
             this.EnsureSpace(shapeVertexCount, shapeIndexCount);
 
             thickness = Math.Clamp(thickness, ShapesRenderer.MinLineThickness, ShapesRenderer.MaxLineThickness);
-            //thickness++; //Not sure why this step is needed after clamping
+            thickness++; //Not sure why this step is needed after clamping
 
             float halfThickness = thickness / 2f;
 
