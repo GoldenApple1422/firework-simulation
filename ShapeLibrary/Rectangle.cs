@@ -13,10 +13,6 @@ internal class Rectangle : IRectangle
     {
         get
         {
-            if (_vertices != null)
-            {
-                return _vertices;
-            }
             _vertices = new List<Vector>();
             Vector v1 = new Vector(X, Y);
             Vector v2 = new Vector(X + Width, Y);

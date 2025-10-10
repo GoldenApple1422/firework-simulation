@@ -14,10 +14,6 @@ internal class Circle : ICircle
     {
         get
         {
-            if (_vertices != null)
-            {
-                return _vertices;
-            }
             _vertices = new List<Vector>();
             for (int i = 0; i < Points; i++)
             {
