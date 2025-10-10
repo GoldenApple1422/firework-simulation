@@ -1,4 +1,7 @@
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("ShapeLibraryTests")]
+
 namespace Fireworks;
+
 using ShapeLib;
 internal class Particle : IParticle
 {
@@ -10,8 +13,8 @@ internal class Particle : IParticle
     public Vector Acceleration { get; set; }
     public Vector Velocity { get; set; }
     public Vector Position { get; set; }
-    public ICircle Circle { get; set; } 
-    public bool Done { get => Lifespan < 0; }
+    public ICircle Circle { get; set; }
+    public bool Done { get => Lifespan <= 0; }
     private readonly ShapesFactory _factory = new ShapesFactory();
 
     public Particle(float x, float y, Colour colour, float lifespan, float radius)
@@ -36,7 +39,7 @@ internal class Particle : IParticle
         Velocity = new Vector(Acceleration.X + Velocity.X, Acceleration.Y + Velocity.Y);
         Position = new Vector(Velocity.X + Position.X, Velocity.Y + Position.Y);
         Circle.Center = new Vector(Position.X, Position.Y);
-        Lifespan--;
+        if(Lifespan - 1 >= 0) Lifespan--;
 
     }
 
