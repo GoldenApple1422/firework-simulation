@@ -4,7 +4,8 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using ShapeLib;
 using System.Collections.Generic;
-
+using Fireworks;
+using System;
 namespace FireworksSimulator;
 
 public class Game1 : Game
@@ -16,7 +17,7 @@ public class Game1 : Game
     // private List<ICircle> _circles;
     // private List<IRectangle> _rectangles;
     private List<IShape> _shapes;
-   
+    private List<IParticle> _particles;
     private float _circleRadius;
     private Colour _circleColour;
     private float _recWidth;
@@ -27,7 +28,11 @@ public class Game1 : Game
     private RenderTarget2D _renderTarget;
     private Screen _screen;
     private ShapesFactory _factory;
+    private ParticleFactory _particleFactory = new ParticleFactory();
     private Color _backgroundColor = Color.White;
+    private float _particleLifespan;
+    private float _min = -10;
+    private float _max = 10;
     public Game1()
     {
         _graphics = new GraphicsDeviceManager(this);
@@ -51,7 +56,8 @@ public class Game1 : Game
         _shapeRenderer = new ShapesRenderer(GraphicsDevice);
         _renderTarget = new RenderTarget2D(GraphicsDevice, 900, 800);
         _screen = new Screen(_renderTarget, GraphicsDevice);
-        _circleRadius = 50;
+        _particleLifespan = 255;
+        _circleRadius = 10;
         _circleColour = new Colour(32, 22, 176);
         _recWidth = 300;
         _recHeight = 250;
@@ -59,6 +65,7 @@ public class Game1 : Game
         // _circles = new List<ICircle>();
         // _rectangles = new List<IRectangle>();
         _shapes = new List<IShape>();
+        _particles = new List<IParticle>();
         // TODO: use this.Content to load your game content here
     }
 
@@ -74,7 +81,13 @@ public class Game1 : Game
             var pos = _mouse.GetScreenPosition(_screen);
             if (pos != null)
             {
-               _shapes.Add(_factory.CreateCircle(pos.Value.X, pos.Value.Y, _circleRadius, _circleColour)); 
+                IParticle particle = _particleFactory.CreateParticle(pos.Value.X, pos.Value.Y, _circleColour, _particleLifespan, _circleRadius);
+                particle.ApplyGravity();
+                Random rand = new Random();
+                float randX = (float)rand.NextDouble() * (_max - _min) + _min;
+                float randY = (float)rand.NextDouble() * (_max - _min) + _min;
+                particle.ApplyVelocity(new Vector(randX, randY));
+               _particles.Add(particle); 
             }
             
         }
@@ -92,8 +105,13 @@ public class Game1 : Game
         {
             //clear shapes
             _shapes.Clear();
+            _particles.Clear();
         }
         // TODO: Add your update logic here
+        foreach(IParticle particle in _particles) {
+            particle.Update();
+  
+        }
 
         base.Update(gameTime);
     }
@@ -106,6 +124,15 @@ public class Game1 : Game
         foreach (IShape shape in _shapes)
         {
             _shapeRenderer.DrawShape(shape);
+        }
+        foreach (IParticle particle in _particles)
+        {
+            if (!particle.Done)
+            {
+                _shapeRenderer.DrawShape(particle.Circle);
+            }
+            
+            
         }
         _shapeRenderer.End();
         // TODO: Add your drawing code here
