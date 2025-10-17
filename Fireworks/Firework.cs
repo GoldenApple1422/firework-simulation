@@ -22,7 +22,7 @@ public class Firework : IFirework
         Colour = colour;
         ExplosionPattern = explosionPattern;
         Random rand = new Random();
-        float randLifespan = (float)rand.Next(200, 400);
+        float randLifespan = (float)rand.Next(50, 100);
         float randX = (float)rand.NextDouble() * Width;
         Launcher = _factory.CreateParticle(randX, Height, Colour, randLifespan, 10);
     }
@@ -32,7 +32,7 @@ public class Firework : IFirework
         Height = height;
         Colour = colour;
         ExplosionPattern = explosionPattern;
-        Launcher = _factory.CreateParticle(x, y, Colour, lifespan, 10);
+        Launcher = _factory.CreateParticle(x, y, Colour, lifespan, 5);
     }
 
     public void Launch()
@@ -52,7 +52,7 @@ public class Firework : IFirework
             if (Particles.Count == 0)
             {
                 Random rand = new Random();
-                float randLifespan = (float)rand.Next(50, 100);
+                float randLifespan = (float)rand.Next(30, 60);
                 for (int i = 0; i < ExplosionPattern.NumberOfParticles; i++)
                 {
                     IParticle newParticle = _factory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, Launcher.Colour, randLifespan, 10);
@@ -63,19 +63,24 @@ public class Firework : IFirework
             }
             else
             {
-                List<IParticle> particlesToRemove = new List<IParticle>();
+                List<int> indexToRemove = new List<int>();
+                // foreach (IParticle particle in particlesToRemove)
+                // {
+                //     Particles.RemoveAll(particle);
+                // }
                 foreach (IParticle particle in Particles)
                 {
                     particle.Update();
                     if (particle.Done)
                     {
-                        particlesToRemove.Add(particle);
+                        indexToRemove.Add(Particles.IndexOf(particle));
                     }
                 }
-                foreach (IParticle particle in particlesToRemove)
+                foreach (int idx in indexToRemove)
                 {
-                    Particles.Remove(particle);
+                    Particles.RemoveAt(idx);
                 }
+                
             }
             
         }
