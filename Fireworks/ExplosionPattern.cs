@@ -9,7 +9,7 @@ public class ExplosionPattern : IExplosionPattern
         get
         {
             Random rand = new Random();
-            return (int)rand.NextInt64() * (100 - 60) + 60;
+            return rand.Next(60, 101);
         }
     }
     public Vector ExplosionVelocity
@@ -27,7 +27,7 @@ public class ExplosionPattern : IExplosionPattern
         get
         {
             Random rand = new Random();
-            float randY = (float)rand.NextDouble() * (10 - (-10)) + (-10);
+            float randY = (float)rand.NextDouble() * (-25);
             return new Vector(0, randY);
         }
     }

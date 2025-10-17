@@ -10,7 +10,7 @@ public class Firework : IFirework
     public Colour Colour { get; set; }
     public bool Exploded { get; }
     public IParticle Launcher { get; set; }
-    public List<IParticle> Particles { get; set; }
+    public List<IParticle> Particles { get; set; } = new List<IParticle>();
 
     public IExplosionPattern ExplosionPattern { get; set; }
 
@@ -22,7 +22,7 @@ public class Firework : IFirework
         Colour = colour;
         ExplosionPattern = explosionPattern;
         Random rand = new Random();
-        float randLifespan = (float)rand.NextDouble() * (100 - 50) + 50;
+        float randLifespan = (float)rand.Next(200, 400);
         float randX = (float)rand.NextDouble() * Width;
         Launcher = _factory.CreateParticle(randX, Height, Colour, randLifespan, 10);
     }
@@ -52,7 +52,7 @@ public class Firework : IFirework
             if (Particles.Count == 0)
             {
                 Random rand = new Random();
-                float randLifespan = (float)rand.NextDouble() * (100 - 50) + 50;
+                float randLifespan = (float)rand.Next(50, 100);
                 for (int i = 0; i < ExplosionPattern.NumberOfParticles; i++)
                 {
                     IParticle newParticle = _factory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, Launcher.Colour, randLifespan, 10);

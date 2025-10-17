@@ -81,51 +81,14 @@ public class Game1 : Game
             Exit();
         _mouse.Update();
         _keyboard.Update();
-        if (_keyboard.IsKeyDown(Keys.Space))
+        if (_keyboard.IsKeyClicked(Keys.Space))
         {
             Random rand = new Random();
             IExplosionPattern eP = new ExplosionPattern();
-            Colour c = new Colour((int)rand.NextInt64() * 255, (int)rand.NextInt64() * 255, (int)rand.NextInt64() * 255);
+            Colour c = new Colour(rand.Next(0, 256), rand.Next(0, 256), rand.Next(0, 256));
             IFirework f = new Firework(_screen.Width, _screen.Height, c, eP);
             _fireworkEnv.AddFirework(f);
         }
-        // if (_mouse.IsLeftButtonClicked())
-        // {
-        //     //add a circle
-        //     var pos = _mouse.GetScreenPosition(_screen);
-        //     if (pos != null)
-        //     {
-        //         IParticle particle = _particleFactory.CreateParticle(pos.Value.X, pos.Value.Y, _circleColour, _particleLifespan, _circleRadius);
-        //         particle.ApplyGravity();
-        //         Random rand = new Random();
-        //         float randX = (float)rand.NextDouble() * (_max - _min) + _min;
-        //         float randY = (float)rand.NextDouble() * (_max - _min) + _min;
-        //         particle.ApplyVelocity(new Vector(randX, randY));
-        //        _particles.Add(particle); 
-        //     }
-
-        // }
-        // if (_mouse.IsRightButtonClicked())
-        // {
-        //     //add a rectangle
-        //     var pos = _mouse.GetScreenPosition(_screen);
-        //     if (pos != null)
-        //     {
-        //       _shapes.Add(_factory.CreateRectangle(pos.Value.X, pos.Value.Y, _recWidth, _recHeight, _recColour));  
-        //     }
-
-        // }
-        // if (_mouse.IsMiddleButtonClicked())
-        // {
-        //     //clear shapes
-        //     _shapes.Clear();
-        //     _particles.Clear();
-        // }
-        // // TODO: Add your update logic here
-        // foreach(IParticle particle in _particles) {
-        //     particle.Update();
-
-        // }
         _fireworkEnv.Update();
         base.Update(gameTime);
     }
@@ -138,19 +101,7 @@ public class Game1 : Game
         _spriteRenderer.Draw(_fadeTexture, new Rectangle(0, 0, _screen.Width, _screen.Height), Color.Black * 0.1f);
         _spriteRenderer.End();
         _shapeRenderer.Begin();
-        // foreach (IShape shape in _shapes)
-        // {
-        //     _shapeRenderer.DrawShape(shape);
-        // }
-        // foreach (IParticle particle in _particles)
-        // {
-        //     if (!particle.Done)
-        //     {
-        //         _shapeRenderer.DrawShape(particle.Circle);
-        //     }
-
-
-        // }
+        
         foreach (IFirework f in _fireworkEnv.Fireworks)
         {
             if (!f.Launcher.Done)
