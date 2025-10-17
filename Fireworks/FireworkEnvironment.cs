@@ -1,11 +1,12 @@
 namespace Fireworks;
 
-public class FireworkdEnvironment
+public class FireworkEnvironment
 {
-    public List<IFirework> Fireworks { get; }
+    public List<IFirework> Fireworks { get; } = new List<IFirework>();
 
     public void AddFirework(IFirework f)
     {
+        f.Launch();
         Fireworks.Add(f);
     }
     public void Update()
