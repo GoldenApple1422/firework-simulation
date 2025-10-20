@@ -14,12 +14,6 @@ public class Game1 : Game
     private SpriteBatch _spriteBatch;
     private IShapesRenderer _shapeRenderer;
     private SpritesRenderer _spriteRenderer; 
-    // private List<ICircle> _circles;
-    // private List<IRectangle> _rectangles;
-    // private List<IShape> _shapes;
-    // private List<IParticle> _particles;
-    // private float _circleRadius;
-    // private Colour _circleColour;
     private float _recWidth;
     private float _recHeight;
     private Colour _recColour;
@@ -28,12 +22,7 @@ public class Game1 : Game
     private RenderTarget2D _renderTarget;
     private Screen _screen;
     private ShapesFactory _factory;
-    // private ParticleFactory _particleFactory = new ParticleFactory();
     private Color _backgroundColor = Color.Black;
-    // private float _particleLifespan;
-    // private float _min = -10;
-    // private float _max = 10;
-
     private FireworkEnvironment _fireworkEnv;
     private Texture2D _fadeTexture;
     public Game1()
@@ -59,17 +48,9 @@ public class Game1 : Game
         _shapeRenderer = new ShapesRenderer(GraphicsDevice);
         _renderTarget = new RenderTarget2D(GraphicsDevice, 900, 800);
         _screen = new Screen(_renderTarget, GraphicsDevice);
-        // _particleLifespan = 255;
-        // _circleRadius = 10;
-        // _circleColour = new Colour(32, 22, 176);
         _recWidth = 300;
         _recHeight = 250;
         _recColour = new Colour(32, 22, 176);
-        // _circles = new List<ICircle>();
-        // _rectangles = new List<IRectangle>();
-        // _shapes = new List<IShape>();
-        // _particles = new List<IParticle>();
-        // TODO: use this.Content to load your game content here
         _fireworkEnv = new FireworkEnvironment();
         _fadeTexture = new Texture2D(GraphicsDevice, 1, 1);
         _fadeTexture.SetData(new[] { Color.White });
