@@ -90,6 +90,7 @@ public class Game1 : Game
             _fireworkEnv.AddFirework(f);
         }
         _fireworkEnv.Update();
+        _fireworkEnv.Clear();
         base.Update(gameTime);
     }
 
@@ -108,14 +109,12 @@ public class Game1 : Game
             {
                 _shapeRenderer.DrawShape(f.Launcher.Circle);
             }
-            else
+            else if(f.Launcher.Done && f.Particles.Count > 0)
             {
+                
                 foreach (IParticle p in f.Particles)
-                {
-                    if (!p.Done)
-                    {
-                        _shapeRenderer.DrawShape(p.Circle);
-                    }
+                {   
+                    _shapeRenderer.DrawShape(p.Circle);
                     
                 }
             }

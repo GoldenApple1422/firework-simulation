@@ -39,7 +39,7 @@ internal class Particle : IParticle
         Velocity = new Vector(Acceleration.X + Velocity.X, Acceleration.Y + Velocity.Y);
         Position = new Vector(Velocity.X + Position.X, Velocity.Y + Position.Y);
         Circle.Center = new Vector(Position.X, Position.Y);
-        if(Lifespan - 1 >= 0) Lifespan--;
+        if(Lifespan  > 0) Lifespan--;
 
     }
 

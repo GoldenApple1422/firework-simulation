@@ -8,7 +8,7 @@ public class Firework : IFirework
     public float Width { get; set; }
     public float Height { get; set; }
     public Colour Colour { get; set; }
-    public bool Exploded { get; }
+    public bool Exploded { get; set; } = false;
     public IParticle Launcher { get; set; }
     public List<IParticle> Particles { get; set; } = new List<IParticle>();
 
@@ -49,7 +49,7 @@ public class Firework : IFirework
         }
         else
         {
-            if (Particles.Count == 0)
+            if (!Exploded)
             {
                 float randLifespan = (float)_rand.Next(30, 60);
                 for (int i = 0; i < ExplosionPattern.NumberOfParticles; i++)
@@ -59,26 +59,10 @@ public class Firework : IFirework
                     newParticle.ApplyVelocity(ExplosionPattern.ExplosionVelocity);
                     Particles.Add(newParticle);
                 }
+                Exploded = true;
             }
-            else
+            else if(Exploded && Particles.Count > 0)
             {
-                // List<int> indexToRemove = new List<int>();
-                // foreach (IParticle particle in particlesToRemove)
-                // {
-                //     Particles.RemoveAll(particle);
-                // }
-                // foreach (IParticle particle in Particles)
-                // {
-                //     particle.Update();
-                //     if (particle.Done)
-                //     {
-                //         indexToRemove.Add(Particles.IndexOf(particle));
-                //     }
-                // }
-                // foreach (int idx in indexToRemove)
-                // {
-                //     Particles.RemoveAt(idx);
-                // }
                 for (int i = Particles.Count - 1; i >= 0; i--){
                         Particles[i].Update();
                         if (Particles[i].Done)
