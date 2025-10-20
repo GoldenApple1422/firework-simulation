@@ -4,21 +4,20 @@ using ShapeLib;
 
 public class ExplosionPattern : IExplosionPattern
 {
+    private static Random _rand = new Random();
     public int NumberOfParticles
     {
         get
         {
-            Random rand = new Random();
-            return rand.Next(10, 15);
+            return _rand.Next(10, 15);
         }
     }
     public Vector ExplosionVelocity
     {
         get
         {
-            Random rand = new Random();
-            float randX = (float)rand.NextDouble() * (10 - (-10)) + (-10);
-            float randY = (float)rand.NextDouble() * (10 - (-10)) + (-10);
+            float randX = (float)_rand.NextDouble() * (10 - (-10)) + (-10);
+            float randY = (float)_rand.NextDouble() * (10 - (-10)) + (-10);
             return new Vector(randX, randY);
         }
     }
@@ -26,8 +25,7 @@ public class ExplosionPattern : IExplosionPattern
     {
         get
         {
-            Random rand = new Random();
-            float randY = (float)rand.NextDouble() * (-20);
+            float randY = (float)_rand.NextDouble() * (-10 - (-15)) + (-15);
             return new Vector(0, randY);
         }
     }

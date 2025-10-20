@@ -15,16 +15,16 @@ public class Firework : IFirework
     public IExplosionPattern ExplosionPattern { get; set; }
 
     private ParticleFactory _factory = new ParticleFactory();
+    private static Random _rand = new Random(); 
     public Firework(float width, float height, Colour colour, IExplosionPattern explosionPattern)
     {
         Width = width;
         Height = height;
         Colour = colour;
         ExplosionPattern = explosionPattern;
-        Random rand = new Random();
-        float randLifespan = (float)rand.Next(50, 100);
-        float randX = (float)rand.NextDouble() * Width;
-        Launcher = _factory.CreateParticle(randX, Height, Colour, randLifespan, 10);
+        float randLifespan = (float)_rand.Next(50, 100);
+        float randX = (float)_rand.NextDouble() * Width;
+        Launcher = _factory.CreateParticle(randX, Height, Colour, randLifespan, 5);
     }
     public Firework(float width, float height, float x, float y, Colour colour, float lifespan, IExplosionPattern explosionPattern)
     {
@@ -51,11 +51,10 @@ public class Firework : IFirework
         {
             if (Particles.Count == 0)
             {
-                Random rand = new Random();
-                float randLifespan = (float)rand.Next(30, 60);
+                float randLifespan = (float)_rand.Next(30, 60);
                 for (int i = 0; i < ExplosionPattern.NumberOfParticles; i++)
                 {
-                    IParticle newParticle = _factory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, Launcher.Colour, randLifespan, 10);
+                    IParticle newParticle = _factory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, Launcher.Colour, randLifespan, 2);
                     newParticle.ApplyGravity();
                     newParticle.ApplyVelocity(ExplosionPattern.ExplosionVelocity);
                     Particles.Add(newParticle);
@@ -63,23 +62,30 @@ public class Firework : IFirework
             }
             else
             {
-                List<int> indexToRemove = new List<int>();
+                // List<int> indexToRemove = new List<int>();
                 // foreach (IParticle particle in particlesToRemove)
                 // {
                 //     Particles.RemoveAll(particle);
                 // }
-                foreach (IParticle particle in Particles)
-                {
-                    particle.Update();
-                    if (particle.Done)
-                    {
-                        indexToRemove.Add(Particles.IndexOf(particle));
+                // foreach (IParticle particle in Particles)
+                // {
+                //     particle.Update();
+                //     if (particle.Done)
+                //     {
+                //         indexToRemove.Add(Particles.IndexOf(particle));
+                //     }
+                // }
+                // foreach (int idx in indexToRemove)
+                // {
+                //     Particles.RemoveAt(idx);
+                // }
+                for (int i = Particles.Count - 1; i >= 0; i--){
+                        Particles[i].Update();
+                        if (Particles[i].Done)
+                        {
+                            Particles.RemoveAt(i);
+                        }
                     }
-                }
-                foreach (int idx in indexToRemove)
-                {
-                    Particles.RemoveAt(idx);
-                }
                 
             }
             

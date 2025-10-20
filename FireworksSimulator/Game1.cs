@@ -29,7 +29,7 @@ public class Game1 : Game
     private Screen _screen;
     private ShapesFactory _factory;
     // private ParticleFactory _particleFactory = new ParticleFactory();
-    private Color _backgroundColor = Color.White;
+    private Color _backgroundColor = Color.Black;
     // private float _particleLifespan;
     // private float _min = -10;
     // private float _max = 10;
@@ -112,7 +112,11 @@ public class Game1 : Game
             {
                 foreach (IParticle p in f.Particles)
                 {
-                    _shapeRenderer.DrawShape(p.Circle);
+                    if (!p.Done)
+                    {
+                        _shapeRenderer.DrawShape(p.Circle);
+                    }
+                    
                 }
             }
         }
