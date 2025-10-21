@@ -1,8 +1,9 @@
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("ShapeLibraryTests")]
 
 namespace Fireworks;
 
 using ShapeLib;
-public class Firework : IFirework
+internal class Firework : IFirework
 {
 
     public float Width { get; set; }
@@ -24,7 +25,7 @@ public class Firework : IFirework
         ExplosionPattern = explosionPattern;
         float randLifespan = _rand.Next(50, 100);
         float randX = (float)_rand.NextDouble() * Width;
-        Launcher = _factory.CreateParticle(randX, Height, Colour, randLifespan, 5);
+        Launcher = _factory.CreateParticle(randX, Height, Colour, randLifespan, 2);
     }
     public Firework(float width, float height, float x, float y, Colour colour, float lifespan, IExplosionPattern explosionPattern)
     {
@@ -32,7 +33,7 @@ public class Firework : IFirework
         Height = height;
         Colour = colour;
         ExplosionPattern = explosionPattern;
-        Launcher = _factory.CreateParticle(x, y, Colour, lifespan, 5);
+        Launcher = _factory.CreateParticle(x, y, Colour, lifespan, 2);
     }
 
     public void Launch()
@@ -54,7 +55,7 @@ public class Firework : IFirework
                 float randLifespan = _rand.Next(30, 60);
                 for (int i = 0; i < ExplosionPattern.NumberOfParticles; i++)
                 {
-                    IParticle newParticle = _factory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, Launcher.Colour, randLifespan, 2);
+                    IParticle newParticle = _factory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, Launcher.Colour, randLifespan, 1);
                     newParticle.ApplyGravity();
                     newParticle.ApplyVelocity(ExplosionPattern.ExplosionVelocity);
                     Particles.Add(newParticle);

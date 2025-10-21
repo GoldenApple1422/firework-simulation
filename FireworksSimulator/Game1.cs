@@ -14,15 +14,11 @@ public class Game1 : Game
     private SpriteBatch _spriteBatch;
     private IShapesRenderer _shapeRenderer;
     private SpritesRenderer _spriteRenderer; 
-    private float _recWidth;
-    private float _recHeight;
-    private Colour _recColour;
     private CustomMouse _mouse = CustomMouse.Instance;
     private CustomKeyboard _keyboard = CustomKeyboard.Instance;
     private RenderTarget2D _renderTarget;
     private Screen _screen;
-    private ShapesFactory _factory;
-    private Color _backgroundColor = Color.Black;
+    private Color _backgroundColor = Color.White;
     private FireworkEnvironment _fireworkEnv;
     private Texture2D _fadeTexture;
     public Game1()
@@ -42,15 +38,11 @@ public class Game1 : Game
     protected override void LoadContent()
 
     {
-        _factory = new ShapesFactory();
         _spriteBatch = new SpriteBatch(GraphicsDevice);
         _spriteRenderer = new SpritesRenderer(GraphicsDevice);
         _shapeRenderer = new ShapesRenderer(GraphicsDevice);
         _renderTarget = new RenderTarget2D(GraphicsDevice, 900, 800);
         _screen = new Screen(_renderTarget, GraphicsDevice);
-        _recWidth = 300;
-        _recHeight = 250;
-        _recColour = new Colour(32, 22, 176);
         _fireworkEnv = new FireworkEnvironment();
         _fadeTexture = new Texture2D(GraphicsDevice, 1, 1);
         _fadeTexture.SetData(new[] { Color.White });
@@ -67,7 +59,7 @@ public class Game1 : Game
             Random rand = new Random();
             IExplosionPattern eP = new ExplosionPattern();
             Colour c = new Colour(rand.Next(0, 256), rand.Next(0, 256), rand.Next(0, 256));
-            IFirework f = new Firework(_screen.Width, _screen.Height, c, eP);
+            IFirework f = FireworkFactory.CreateFirework(_screen.Width, _screen.Height, c, eP);
             _fireworkEnv.AddFirework(f);
         }
         _fireworkEnv.Update();
@@ -79,7 +71,7 @@ public class Game1 : Game
     {
         _screen.Set();
         GraphicsDevice.Clear(_backgroundColor);
-        _spriteRenderer.Begin(false);
+        _spriteRenderer.Begin(true);
         _spriteRenderer.Draw(_fadeTexture, new Rectangle(0, 0, _screen.Width, _screen.Height), Color.Black * 0.1f);
         _spriteRenderer.End();
         _shapeRenderer.Begin();

@@ -9,15 +9,15 @@ public class ExplosionPattern : IExplosionPattern
     {
         get
         {
-            return _rand.Next(10, 15);
+            return _rand.Next(10, 50);
         }
     }
     public Vector ExplosionVelocity
     {
         get
         {
-            float randX = (float)_rand.NextDouble() * (10 - (-10)) + (-10);
-            float randY = (float)_rand.NextDouble() * (10 - (-10)) + (-10);
+            float randX = (float)_rand.NextDouble() * (5 - (-10)) + (-10);
+            float randY = (float)_rand.NextDouble() * (5 - (-10)) + (-10);
             return new Vector(randX, randY);
         }
     }
