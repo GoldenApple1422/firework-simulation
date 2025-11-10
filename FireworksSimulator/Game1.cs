@@ -18,7 +18,7 @@ public class Game1 : Game
     private CustomKeyboard _keyboard = CustomKeyboard.Instance;
     private RenderTarget2D _renderTarget;
     private Screen _screen;
-    private Color _backgroundColor = Color.White;
+    private Color _backgroundColor = Color.Black;
     private FireworkEnvironment _fireworkEnv;
     private Texture2D _fadeTexture;
     public Game1()
@@ -41,10 +41,21 @@ public class Game1 : Game
         _spriteBatch = new SpriteBatch(GraphicsDevice);
         _spriteRenderer = new SpritesRenderer(GraphicsDevice);
         _shapeRenderer = new ShapesRenderer(GraphicsDevice);
-        _renderTarget = new RenderTarget2D(GraphicsDevice, 900, 800);
+        _renderTarget = new RenderTarget2D(
+            GraphicsDevice,
+            900,
+            800,
+            false,
+            SurfaceFormat.Color,
+            DepthFormat.None,
+            0,
+            RenderTargetUsage.PreserveContents
+        );
         _screen = new Screen(_renderTarget, GraphicsDevice);
         _fireworkEnv = new FireworkEnvironment();
+
         _fadeTexture = new Texture2D(GraphicsDevice, 1, 1);
+
         _fadeTexture.SetData(new[] { Color.White });
     }
 
@@ -70,7 +81,6 @@ public class Game1 : Game
     protected override void Draw(GameTime gameTime)
     {
         _screen.Set();
-        GraphicsDevice.Clear(_backgroundColor);
         _spriteRenderer.Begin(true);
         _spriteRenderer.Draw(_fadeTexture, new Rectangle(0, 0, _screen.Width, _screen.Height), Color.Black * 0.1f);
         _spriteRenderer.End();
