@@ -6,6 +6,7 @@ using ShapeLib;
 using System.Collections.Generic;
 using Fireworks;
 using System;
+using ShapeLib;
 namespace FireworksSimulator;
 
 public class Game1 : Game
@@ -21,6 +22,7 @@ public class Game1 : Game
     private Color _backgroundColor = Color.Black;
     private FireworkEnvironment _fireworkEnv;
     private Texture2D _fadeTexture;
+    private ShapesFactory _shapeFactory = new ShapesFactory();
     public Game1()
     {
         _graphics = new GraphicsDeviceManager(this);
@@ -70,6 +72,16 @@ public class Game1 : Game
             Random rand = new Random();
             IExplosionPattern eP = new ExplosionPattern();
             Colour c = new Colour(rand.Next(0, 256), rand.Next(0, 256), rand.Next(0, 256));
+            IFirework f = FireworkFactory.CreateFirework(_screen.Width, _screen.Height, c, eP);
+            _fireworkEnv.AddFirework(f);
+        }
+        if (_keyboard.IsKeyClicked(Keys.R))
+        {
+            Random rand = new Random();
+            Colour c = new Colour(rand.Next(0, 256), rand.Next(0, 256), rand.Next(0, 256));
+            float randX = rand.Next(0, _screen.Width);
+            float randY = rand.Next(0, _screen.Height);
+            IExplosionPattern eP = new ShapeExplosionPattern(_shapeFactory.CreateRectangle(randX, randY, 200, 300, c));
             IFirework f = FireworkFactory.CreateFirework(_screen.Width, _screen.Height, c, eP);
             _fireworkEnv.AddFirework(f);
         }
