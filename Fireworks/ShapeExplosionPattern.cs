@@ -6,7 +6,7 @@ public class ShapeExplosionPattern : IExplosionPattern
     private static Random _rand = new Random();
 
     public IShape Shape { get; set; }
-    public static int currentVerticeIndex = -1;
+    public int currentVerticeIndex = -1;
     public ShapeExplosionPattern(IShape shape)
     {
         Shape = shape;
@@ -23,10 +23,19 @@ public class ShapeExplosionPattern : IExplosionPattern
         get
         {
             currentVerticeIndex ++;
-            if (currentVerticeIndex > Shape.Vertices.Count) currentVerticeIndex = 0;
-            float randX = (float)_rand.NextDouble() * (5 - (-10)) + (-10);
-            float randY = (float)_rand.NextDouble() * (5 - (-10)) + (-10);
-            return new Vector(Shape.Vertices[currentVerticeIndex].X + randX, Shape.Vertices[currentVerticeIndex].Y + randY);
+            if (currentVerticeIndex >= Shape.Vertices.Count) currentVerticeIndex = 0;
+            Vector v = Shape.Vertices[currentVerticeIndex];
+            float vX = v.X;
+            float vY = v.Y;
+            float magnitude = (float)Math.Sqrt(vX * vX + vY * vY);
+            if (magnitude > 0)
+            {
+                vX /= magnitude;
+                vY /= magnitude;
+            }
+            
+
+            return new Vector(vX, vY);
         }
     }
     public Vector LaunchVelocity

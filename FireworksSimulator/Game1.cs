@@ -67,6 +67,16 @@ public class Game1 : Game
             Exit();
         _mouse.Update();
         _keyboard.Update();
+        HandleSpace();
+        HandleCircle();
+        HandleRectangle();
+        _fireworkEnv.Update();
+        _fireworkEnv.Clear();
+        base.Update(gameTime);
+    }
+
+    private void HandleSpace()
+    {
         if (_keyboard.IsKeyClicked(Keys.Space))
         {
             Random rand = new Random();
@@ -75,19 +85,35 @@ public class Game1 : Game
             IFirework f = FireworkFactory.CreateFirework(_screen.Width, _screen.Height, c, eP);
             _fireworkEnv.AddFirework(f);
         }
+    }
+
+    private void HandleRectangle()
+    {
         if (_keyboard.IsKeyClicked(Keys.R))
         {
             Random rand = new Random();
             Colour c = new Colour(rand.Next(0, 256), rand.Next(0, 256), rand.Next(0, 256));
-            float randX = rand.Next(0, _screen.Width);
-            float randY = rand.Next(0, _screen.Height);
-            IExplosionPattern eP = new ShapeExplosionPattern(_shapeFactory.CreateRectangle(randX, randY, 200, 300, c));
+            float width = rand.Next(100, 200);
+            float height = rand.Next(50, 150);
+            IShape rectangle = _shapeFactory.CreateRectangle(0, 0, width, height, c);
+            IExplosionPattern eP = new ShapeExplosionPattern(rectangle);
             IFirework f = FireworkFactory.CreateFirework(_screen.Width, _screen.Height, c, eP);
             _fireworkEnv.AddFirework(f);
         }
-        _fireworkEnv.Update();
-        _fireworkEnv.Clear();
-        base.Update(gameTime);
+    }
+
+    private void HandleCircle()
+    {
+        if (_keyboard.IsKeyClicked(Keys.C))
+        {
+            Random rand = new Random();
+            Colour c = new Colour(rand.Next(0, 256), rand.Next(0, 256), rand.Next(0, 256));
+            float radius = rand.Next(50, 100);
+            IShape circle = _shapeFactory.CreateCircle(0, 0, radius, c);
+            IExplosionPattern eP = new ShapeExplosionPattern(circle);
+            IFirework f = FireworkFactory.CreateFirework(_screen.Width, _screen.Height, c, eP);
+            _fireworkEnv.AddFirework(f);
+        }
     }
 
     protected override void Draw(GameTime gameTime)
