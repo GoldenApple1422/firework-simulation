@@ -7,15 +7,39 @@ public class ShapeExplosionPattern : IExplosionPattern
 
     public IShape Shape { get; set; }
     public int currentVerticeIndex = -1;
+    private List<Vector> Vertices { get; set; }
     public ShapeExplosionPattern(IShape shape)
     {
         Shape = shape;
+        Vertices = Shape.Vertices;
+
+        if (Vertices.Count < 30)
+        {
+            List<Vector> newVertices = new List<Vector>();
+            float toAdd = 4;
+            for (int i = 0; i < Vertices.Count - 1; i++)
+            {
+                Vector current = Vertices[i];
+                Vector next = Vertices[i + 1];
+                Vector diff = next - current;
+                float j = 0;
+                newVertices.Add(current);
+                while (j < toAdd)
+                {
+                    Vector v = current + diff * (float)j / toAdd;
+                    newVertices.Add(v);
+                    j++;
+                }
+                newVertices.Add(next);
+            }
+            Vertices = newVertices;
+        }
     }
     public int NumberOfParticles
     {
         get
         {
-            return Shape.Vertices.Count;
+            return Vertices.Count;
         }
     }
      public Vector ExplosionVelocity
@@ -23,8 +47,8 @@ public class ShapeExplosionPattern : IExplosionPattern
         get
         {
             currentVerticeIndex ++;
-            if (currentVerticeIndex >= Shape.Vertices.Count) currentVerticeIndex = 0;
-            Vector v = Shape.Vertices[currentVerticeIndex];
+            if (currentVerticeIndex >= Vertices.Count) currentVerticeIndex = 0;
+            Vector v = Vertices[currentVerticeIndex];
             float vX = v.X;
             float vY = v.Y;
             float magnitude = (float)Math.Sqrt(vX * vX + vY * vY);
