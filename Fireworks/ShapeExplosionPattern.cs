@@ -33,9 +33,7 @@ public class ShapeExplosionPattern : IExplosionPattern
                 vX /= magnitude;
                 vY /= magnitude;
             }
-            
-
-            return new Vector(vX, vY);
+            return new Vector(vX , vY);
         }
     }
     public Vector LaunchVelocity

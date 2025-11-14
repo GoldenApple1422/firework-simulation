@@ -70,11 +70,29 @@ public class Game1 : Game
         HandleSpace();
         HandleCircle();
         HandleRectangle();
+        HandleHexagone();
+        HandleCustomDisplay();
         _fireworkEnv.Update();
         _fireworkEnv.Clear();
         base.Update(gameTime);
     }
 
+    private void HandleCustomDisplay()
+    {
+        if (_keyboard.IsKeyClicked(Keys.L))
+        {
+            Random rand = new Random();
+            float width = rand.Next(0, _screen.Width);
+            float randLifespan = rand.Next(50, 100);
+            float randX = (float)rand.NextDouble() * width;
+            Colour c = new Colour(rand.Next(0, 256), rand.Next(0, 256), rand.Next(0, 256));
+            IExplosionPattern eP = new ExplosionPattern(); 
+            IFirework f = FireworkFactory.CreateFireworkDisplay(width, _screen.Height, randX, _screen.Height, c, randLifespan, eP );
+            IFirework f2 = FireworkFactory.CreateFireworkDisplay(width/2, _screen.Height, randX/2, _screen.Height, c, randLifespan, eP );
+            _fireworkEnv.AddFirework(f2);
+            _fireworkEnv.AddFirework(f);
+        }
+    }
     private void HandleSpace()
     {
         if (_keyboard.IsKeyClicked(Keys.Space))
@@ -115,6 +133,19 @@ public class Game1 : Game
             _fireworkEnv.AddFirework(f);
         }
     }
+    private void HandleHexagone()
+    {
+        if (_keyboard.IsKeyClicked(Keys.H))
+        {
+            Random rand = new Random();
+            Colour c = new Colour(rand.Next(0, 256), rand.Next(0, 256), rand.Next(0, 256));
+            float radius = rand.Next(50, 100);
+            IShape hexagone = _shapeFactory.CreateHexagone(0, 0, radius, c);
+            IExplosionPattern eP = new ShapeExplosionPattern(hexagone);
+            IFirework f = FireworkFactory.CreateFirework(_screen.Width, _screen.Height, c, eP);
+            _fireworkEnv.AddFirework(f);
+        }
+    }
 
     protected override void Draw(GameTime gameTime)
     {
@@ -123,24 +154,24 @@ public class Game1 : Game
         _spriteRenderer.Draw(_fadeTexture, new Rectangle(0, 0, _screen.Width, _screen.Height), Color.Black * 0.1f);
         _spriteRenderer.End();
         _shapeRenderer.Begin();
-        
+
         foreach (IFirework f in _fireworkEnv.Fireworks)
         {
             if (!f.Launcher.Done)
             {
                 _shapeRenderer.DrawShape(f.Launcher.Circle);
             }
-            else if(f.Launcher.Done && f.Particles.Count > 0)
+            else if (f.Launcher.Done && f.Particles.Count > 0)
             {
-                
+
                 foreach (IParticle p in f.Particles)
-                {   
+                {
                     _shapeRenderer.DrawShape(p.Circle);
-                    
+
                 }
             }
         }
-    
+
         _shapeRenderer.End();
         // TODO: Add your drawing code here
         _screen.UnSet();
