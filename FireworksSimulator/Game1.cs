@@ -83,13 +83,15 @@ public class Game1 : Game
         {
             Random rand = new Random();
             float width = rand.Next(0, _screen.Width);
-            float randLifespan = rand.Next(50, 100);
-            float randX = (float)rand.NextDouble() * width;
+            float randLifespan = rand.Next(25, 100);
+            float randX = (float)rand.NextDouble() * width/2;
             Colour c = new Colour(rand.Next(0, 256), rand.Next(0, 256), rand.Next(0, 256));
             IExplosionPattern eP = new ExplosionPattern(); 
-            IFirework f = FireworkFactory.CreateFireworkDisplay(width, _screen.Height, randX, _screen.Height, c, randLifespan, eP );
-            IFirework f2 = FireworkFactory.CreateFireworkDisplay(width/2, _screen.Height, randX/2, _screen.Height, c, randLifespan, eP );
+            IFirework f = FireworkFactory.CreateFireworkDisplay(width, _screen.Height, randX, _screen.Height, c, rand.Next(25, 100), eP );
+            IFirework f2 = FireworkFactory.CreateFireworkDisplay(width, _screen.Height, randX + 50, _screen.Height, c, rand.Next(25, 100), eP );
+            IFirework f3 = FireworkFactory.CreateFireworkDisplay(width, _screen.Height, randX - 50, _screen.Height, c, rand.Next(25, 100), eP );
             _fireworkEnv.AddFirework(f2);
+            _fireworkEnv.AddFirework(f3);
             _fireworkEnv.AddFirework(f);
         }
     }
