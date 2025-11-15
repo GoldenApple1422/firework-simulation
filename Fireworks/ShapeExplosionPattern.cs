@@ -77,9 +77,9 @@ public class ShapeExplosionPattern : IExplosionPattern
 
             currentVertice = Vector.Normalize(currentVertice);
             
-            float explosionForce = magnitude * 0.03f;
+            float explosionSpeed = magnitude * 0.03f;
             
-            return currentVertice * explosionForce;
+            return currentVertice * explosionSpeed;
         }
     }
 
