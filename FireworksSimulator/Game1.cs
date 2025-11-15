@@ -113,9 +113,11 @@ public class Game1 : Game
         {
             Random rand = new Random();
             Colour c = new Colour(rand.Next(0, 256), rand.Next(0, 256), rand.Next(0, 256));
+
             float width = rand.Next(100, 200);
             float height = rand.Next(50, 150);
-            IShape rectangle = _shapeFactory.CreateRectangle(0, 0, width, height, c);
+            
+            IShape rectangle = _shapeFactory.CreateRectangle(-width/2, -height/2, width, height, c);
             IExplosionPattern eP = new ShapeExplosionPattern(rectangle);
             IFirework f = FireworkFactory.CreateFirework(_screen.Width, _screen.Height, c, eP);
             _fireworkEnv.AddFirework(f);
@@ -128,8 +130,10 @@ public class Game1 : Game
         {
             Random rand = new Random();
             Colour c = new Colour(rand.Next(0, 256), rand.Next(0, 256), rand.Next(0, 256));
+
             float radius = rand.Next(50, 100);
             IShape circle = _shapeFactory.CreateCircle(0, 0, radius, c);
+
             IExplosionPattern eP = new ShapeExplosionPattern(circle);
             IFirework f = FireworkFactory.CreateFirework(_screen.Width, _screen.Height, c, eP);
             _fireworkEnv.AddFirework(f);
@@ -141,8 +145,10 @@ public class Game1 : Game
         {
             Random rand = new Random();
             Colour c = new Colour(rand.Next(0, 256), rand.Next(0, 256), rand.Next(0, 256));
+            
             float radius = rand.Next(50, 100);
             IShape hexagone = _shapeFactory.CreateHexagone(0, 0, radius, c);
+
             IExplosionPattern eP = new ShapeExplosionPattern(hexagone);
             IFirework f = FireworkFactory.CreateFirework(_screen.Width, _screen.Height, c, eP);
             _fireworkEnv.AddFirework(f);

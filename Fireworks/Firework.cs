@@ -5,7 +5,6 @@ namespace Fireworks;
 using ShapeLib;
 internal class Firework : IFirework
 {
-
     public float Width { get; set; }
     public float Height { get; set; }
     public Colour Colour { get; set; }
@@ -16,7 +15,8 @@ internal class Firework : IFirework
     public IExplosionPattern ExplosionPattern { get; set; }
 
     private ParticleFactory _factory = new ParticleFactory();
-    private static Random _rand = new Random(); 
+    private static Random _rand = new Random();
+
     public Firework(float width, float height, Colour colour, IExplosionPattern explosionPattern)
     {
         Width = width;
@@ -27,13 +27,14 @@ internal class Firework : IFirework
         float randX = (float)_rand.NextDouble() * Width;
         Launcher = _factory.CreateParticle(randX, Height, Colour, randLifespan, 5);
     }
+
     public Firework(float width, float height, float x, float y, Colour colour, float lifespan, IExplosionPattern explosionPattern)
     {
         Width = width;
         Height = height;
         Colour = colour;
         ExplosionPattern = explosionPattern;
-        Launcher = _factory.CreateParticle(x, y, Colour, lifespan, 2);
+        Launcher = _factory.CreateParticle(x, y, Colour, lifespan, 5);
     }
 
     public void Launch()
@@ -41,9 +42,9 @@ internal class Firework : IFirework
         Launcher.ApplyGravity();
         Launcher.ApplyVelocity(ExplosionPattern.LaunchVelocity);
     }
+
     public void Update()
     {
-
         if (!Launcher.Done)
         {
             Launcher.Update();
@@ -52,29 +53,39 @@ internal class Firework : IFirework
         {
             if (!Exploded)
             {
-                float randLifespan = _rand.Next(30, 60);
+                float randLifespan = _rand.Next(60, 90);
+
                 for (int i = 0; i < ExplosionPattern.NumberOfParticles; i++)
                 {
-                    IParticle newParticle = _factory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, Launcher.Colour, randLifespan, 3);
+
+                    IParticle newParticle = _factory.CreateParticle(
+                        Launcher.Position.X,
+                        Launcher.Position.Y,
+                        Launcher.Colour,
+                        randLifespan,
+                        0.1f
+                    );
+
                     newParticle.ApplyGravity();
-                    newParticle.ApplyVelocity(ExplosionPattern.ExplosionVelocity);
+                    Vector explosionVelocity = ExplosionPattern.ExplosionVelocity;
+                    newParticle.ApplyVelocity(explosionVelocity);
+
                     Particles.Add(newParticle);
                 }
+
                 Exploded = true;
             }
-            else if(Exploded && Particles.Count > 0)
+            else if (Exploded && Particles.Count > 0)
             {
-                for (int i = Particles.Count - 1; i >= 0; i--){
-                        Particles[i].Update();
-                        if (Particles[i].Done)
-                        {
-                            Particles.RemoveAt(i);
-                        }
+                for (int i = Particles.Count - 1; i >= 0; i--)
+                {
+                    Particles[i].Update();
+                    if (Particles[i].Done)
+                    {
+                        Particles.RemoveAt(i);
                     }
-                
+                }
             }
-            
         }
     }
-
 }
