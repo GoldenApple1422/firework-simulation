@@ -97,17 +97,17 @@ private void HandleCustomDisplay()
         IShape vR = _shapeFactory.CreateRectangle(-10, -60, 20, 120, c);
         IExplosionPattern vP = new ShapeExplosionPattern(vR);
         IFirework f2 = FireworkFactory.CreateFireworkDisplay(randX, _screen.Height, randX, _screen.Height, c, randLifespan, vP, launchVelocity);
-        
-        //Hexagone
-        IShape hex = _shapeFactory.CreateHexagone(0,0,150,c);
-        IExplosionPattern hexP = new ShapeExplosionPattern(hex);
-        IFirework f4 = FireworkFactory.CreateFireworkDisplay(randX, _screen.Height, randX, _screen.Height, c, randLifespan, hexP, launchVelocity);
 
         //Circle
         IShape circle = _shapeFactory.CreateCircle(0,0, 130, c);
         IExplosionPattern circlePattern = new ShapeExplosionPattern(circle);
         IFirework f3 = FireworkFactory.CreateFireworkDisplay(randX, _screen.Height, randX, _screen.Height, c, randLifespan, circlePattern, launchVelocity);
-        
+
+        //Hexagone
+        IShape hex = _shapeFactory.CreateHexagone(0,0,150,c);
+        IExplosionPattern hexP = new ShapeExplosionPattern(hex);
+        IFirework f4 = FireworkFactory.CreateFireworkDisplay(randX, _screen.Height, randX, _screen.Height, c, randLifespan, hexP, launchVelocity);
+
         _fireworkEnv.AddFirework(f);
         _fireworkEnv.AddFirework(f2);
         _fireworkEnv.AddFirework(f3);
