@@ -1,7 +1,6 @@
 namespace Fireworks;
 
 using ShapeLib;
-using System.Linq;
 
 public class ShapeExplosionPattern : IExplosionPattern
 {
