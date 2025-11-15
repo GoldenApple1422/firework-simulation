@@ -45,7 +45,7 @@ internal class Circle : ICircle
     {
         X = x;
         Y = y;
-        Center = new Vector(X, Y);
+        _center = new Vector(X, Y);
         Radius = radius;
         Colour = colour;
     }

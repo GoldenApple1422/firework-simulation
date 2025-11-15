@@ -50,5 +50,7 @@ internal class Hexagone : ICircle
         Y = y;
         Radius = radius;
         Colour = color;
+        _center = new Vector(X, Y);
+
     }
 }
