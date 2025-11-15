@@ -17,6 +17,7 @@ internal class Firework : IFirework
     private ParticleFactory _factory = new ParticleFactory();
     private static Random _rand = new Random();
 
+    private Vector _launchVelocity;
     public Firework(float width, float height, Colour colour, IExplosionPattern explosionPattern)
     {
         Width = width;
@@ -26,21 +27,23 @@ internal class Firework : IFirework
         float randLifespan = _rand.Next(50, 100);
         float randX = (float)_rand.NextDouble() * Width;
         Launcher = _factory.CreateParticle(randX, Height, Colour, randLifespan, 5);
+        _launchVelocity = ExplosionPattern.LaunchVelocity;
     }
 
-    public Firework(float width, float height, float x, float y, Colour colour, float lifespan, IExplosionPattern explosionPattern)
+    public Firework(float width, float height, float x, float y, Colour colour, float lifespan, IExplosionPattern explosionPattern, Vector launchVelocity)
     {
         Width = width;
         Height = height;
         Colour = colour;
         ExplosionPattern = explosionPattern;
         Launcher = _factory.CreateParticle(x, y, Colour, lifespan, 5);
+        _launchVelocity = launchVelocity;
     }
 
     public void Launch()
     {
         Launcher.ApplyGravity();
-        Launcher.ApplyVelocity(ExplosionPattern.LaunchVelocity);
+        Launcher.ApplyVelocity(_launchVelocity);
     }
 
     public void Update()

@@ -77,24 +77,43 @@ public class Game1 : Game
         base.Update(gameTime);
     }
 
-    private void HandleCustomDisplay()
+private void HandleCustomDisplay()
+{
+    if (_keyboard.IsKeyClicked(Keys.L))
     {
-        if (_keyboard.IsKeyClicked(Keys.L))
-        {
-            Random rand = new Random();
-            float width = rand.Next(0, _screen.Width);
-            float randLifespan = rand.Next(25, 100);
-            float randX = (float)rand.NextDouble() * width/2;
-            Colour c = new Colour(rand.Next(0, 256), rand.Next(0, 256), rand.Next(0, 256));
-            IExplosionPattern eP = new ExplosionPattern(); 
-            IFirework f = FireworkFactory.CreateFireworkDisplay(width, _screen.Height, randX, _screen.Height, c, rand.Next(25, 100), eP );
-            IFirework f2 = FireworkFactory.CreateFireworkDisplay(width, _screen.Height, randX + 50, _screen.Height, c, rand.Next(25, 100), eP );
-            IFirework f3 = FireworkFactory.CreateFireworkDisplay(width, _screen.Height, randX - 50, _screen.Height, c, rand.Next(25, 100), eP );
-            _fireworkEnv.AddFirework(f2);
-            _fireworkEnv.AddFirework(f3);
-            _fireworkEnv.AddFirework(f);
-        }
+        Random rand = new Random();
+        float randX = rand.Next(0, _screen.Width);
+        float randLifespan = rand.Next(50, 75);
+        Vector launchVelocity = new Vector(0, (float)rand.NextDouble() * (-10 - (-15)) + (-15));
+        Colour c = new Colour(rand.Next(0, 256), rand.Next(0, 256), rand.Next(0, 256));
+
+        
+        //Horizontal Rectangle
+        IShape hR = _shapeFactory.CreateRectangle(-60, -10, 120, 20, c);
+        IExplosionPattern hP = new ShapeExplosionPattern(hR);
+        IFirework f = FireworkFactory.CreateFireworkDisplay(randX, _screen.Height, randX, _screen.Height, c, randLifespan, hP, launchVelocity);
+        
+        //Vertical Rectangle
+        IShape vR = _shapeFactory.CreateRectangle(-10, -60, 20, 120, c);
+        IExplosionPattern vP = new ShapeExplosionPattern(vR);
+        IFirework f2 = FireworkFactory.CreateFireworkDisplay(randX, _screen.Height, randX, _screen.Height, c, randLifespan, vP, launchVelocity);
+        
+        //Hexagone
+        IShape hex = _shapeFactory.CreateHexagone(0,0,150,c);
+        IExplosionPattern hexP = new ShapeExplosionPattern(hex);
+        IFirework f4 = FireworkFactory.CreateFireworkDisplay(randX, _screen.Height, randX, _screen.Height, c, randLifespan, hexP, launchVelocity);
+
+        //Circle
+        IShape circle = _shapeFactory.CreateCircle(0,0, 130, c);
+        IExplosionPattern circlePattern = new ShapeExplosionPattern(circle);
+        IFirework f3 = FireworkFactory.CreateFireworkDisplay(randX, _screen.Height, randX, _screen.Height, c, randLifespan, circlePattern, launchVelocity);
+        
+        _fireworkEnv.AddFirework(f);
+        _fireworkEnv.AddFirework(f2);
+        _fireworkEnv.AddFirework(f3);
+        _fireworkEnv.AddFirework(f4);
     }
+}
     private void HandleSpace()
     {
         if (_keyboard.IsKeyClicked(Keys.Space))

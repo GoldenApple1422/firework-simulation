@@ -6,8 +6,8 @@ public class FireworkFactory
     {
         return new Firework(width, height, colour, explosionPattern);
     }
-    public static IFirework CreateFireworkDisplay(float width, float height, float x, float y, Colour colour, float lifespan, IExplosionPattern explosionPattern)
+    public static IFirework CreateFireworkDisplay(float width, float height, float x, float y, Colour colour, float lifespan, IExplosionPattern explosionPattern, Vector launchVelocity)
     {
-        return new Firework(width, height, x, y, colour, lifespan, explosionPattern);
+        return new Firework(width, height, x, y, colour, lifespan, explosionPattern, launchVelocity);
     }
 }
