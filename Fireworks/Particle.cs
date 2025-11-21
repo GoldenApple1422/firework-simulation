@@ -14,7 +14,15 @@ internal class Particle : IParticle
     public Vector Velocity { get; set; }
     public Vector Position { get; set; }
     public ICircle Circle { get; set; }
-    public bool Done { get => Lifespan <= 0; }
+    private bool _done = false;
+    public bool Done { 
+        get {
+            return _done;
+        }
+        set
+        {
+            _done = value;
+        } }
     private readonly ShapesFactory _factory = new ShapesFactory();
 
     public Particle(float x, float y, Colour colour, float lifespan, float radius)
@@ -40,7 +48,7 @@ internal class Particle : IParticle
         Position = new Vector(Velocity.X + Position.X, Velocity.Y + Position.Y);
         Circle.Center = new Vector(Position.X, Position.Y);
         if(Lifespan  > 0) Lifespan--;
-
+        if(Lifespan <= 0) Done = true;
     }
 
 }

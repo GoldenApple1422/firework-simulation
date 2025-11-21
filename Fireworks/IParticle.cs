@@ -29,7 +29,7 @@ namespace Fireworks
         /// <summary>
         /// Returns true of the particle has expired based on its lifespan.
         /// </summary>
-        bool Done { get; }
+        bool Done { get; set; }
 
         /// <summary>
         /// Sets the acceleration due to gravity. Note, this should be set to a constant

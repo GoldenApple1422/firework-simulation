@@ -3,8 +3,8 @@ namespace ShapeLib;
 
 internal class Rectangle : IRectangle
 {
-    public float X { get; }
-    public float Y { get; }
+    public float X { get; set; }
+    public float Y { get; set;}
     public float Width { get; }
     public float Height { get; }
     public Colour Colour { get; }

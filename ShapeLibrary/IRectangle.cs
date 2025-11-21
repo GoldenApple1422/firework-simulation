@@ -11,11 +11,11 @@ namespace ShapeLib
         /// <summary>
         /// The x coord of the upper left corner of the rectangle
         /// </summary>
-        public float X { get; }
+        public float X { get; set; }
         /// <summary>
         /// The y coord of the upper left corner of the rectangle
         /// </summary>
-        public float Y { get; }
+        public float Y { get; set; }
         /// <summary>
         /// The width of the rectangle
         /// </summary>
