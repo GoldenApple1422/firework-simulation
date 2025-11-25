@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\fireworks\Fireworks.csproj" />
+    <ProjectReference Include="..\Fireworks\Fireworks.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
