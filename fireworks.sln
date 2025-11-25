@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShapeLibrary", "ShapeLibrar
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShapeLibraryTests", "ShapeLibraryTests\ShapeLibraryTests.csproj", "{E82AC550-E69E-4E18-AACA-6DDDC9BE8AEA}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FireworksSimulationBenchmarking", "FireworksSimulationBenchmarking\FireworksSimulationBenchmarking.csproj", "{80D169E2-7FD3-482A-A816-F711B0B5E5BB}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -83,6 +85,18 @@ Global
 		{E82AC550-E69E-4E18-AACA-6DDDC9BE8AEA}.Release|x64.Build.0 = Release|Any CPU
 		{E82AC550-E69E-4E18-AACA-6DDDC9BE8AEA}.Release|x86.ActiveCfg = Release|Any CPU
 		{E82AC550-E69E-4E18-AACA-6DDDC9BE8AEA}.Release|x86.Build.0 = Release|Any CPU
+		{80D169E2-7FD3-482A-A816-F711B0B5E5BB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{80D169E2-7FD3-482A-A816-F711B0B5E5BB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{80D169E2-7FD3-482A-A816-F711B0B5E5BB}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{80D169E2-7FD3-482A-A816-F711B0B5E5BB}.Debug|x64.Build.0 = Debug|Any CPU
+		{80D169E2-7FD3-482A-A816-F711B0B5E5BB}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{80D169E2-7FD3-482A-A816-F711B0B5E5BB}.Debug|x86.Build.0 = Debug|Any CPU
+		{80D169E2-7FD3-482A-A816-F711B0B5E5BB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{80D169E2-7FD3-482A-A816-F711B0B5E5BB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{80D169E2-7FD3-482A-A816-F711B0B5E5BB}.Release|x64.ActiveCfg = Release|Any CPU
+		{80D169E2-7FD3-482A-A816-F711B0B5E5BB}.Release|x64.Build.0 = Release|Any CPU
+		{80D169E2-7FD3-482A-A816-F711B0B5E5BB}.Release|x86.ActiveCfg = Release|Any CPU
+		{80D169E2-7FD3-482A-A816-F711B0B5E5BB}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
