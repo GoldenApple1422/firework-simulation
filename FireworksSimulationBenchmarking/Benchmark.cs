@@ -13,7 +13,7 @@ public class Benchmark
         IExplosionPattern pattern = new ShapeExplosionPattern(c);
         FireworkEnvironment env = new FireworkEnvironment();
         int n = 50;
-        //Benching how long it takes to add 50 fireworks
+        Console.WriteLine("Benching how long it takes to add 50 fireworks");
         Bench(() =>
         {
             for (int i = 0; i < n; i++)
@@ -24,7 +24,25 @@ public class Benchmark
         });
         Console.WriteLine("Press any key to continue...");
         Console.ReadKey();
-
+        Console.WriteLine("Benching how long it takes to complete 50 fireworks");
+        Bench(() =>
+        {
+            bool done = false;
+            while (!done)
+            {
+                env.Update();
+                done = true;
+                foreach (IFirework f in env.Fireworks)
+                {
+                    if (!f.Launcher.Done || (!f.Exploded && f.Particles.Count > 0))
+                    {
+                        done = false;
+                    }
+                }
+            }
+        });
+        Console.WriteLine("Press any key to continue...");
+        Console.ReadKey();
     }
     public static void Bench(Action action)
     {
