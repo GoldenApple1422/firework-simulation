@@ -14,8 +14,18 @@ Classes
 * Circle: Circle with vertices
 * Particle: Circle with velocity and gravity
 * Firework: Many particles that explode
+## Controls
+* Spacebar: launches a firework upwards
+* H: Launches a hexagone firework
+* L: Launches a Custom Display Firework
+* R: Launches a rectangle Firework
+* C: Launches a Circle Firework
+* Left-Mouse Click and Spacebar: Launches a firework to a target circle
+* Right-Mouse Click: Clears the target circle
+* G: Starts Game, press arrow key left and right to control rectangle, hit a firework and gain score
+![alt text](image-1.png)
 
-## Test andR Run
+## Test and Run
 ```
 cd ShapeLibraryTest
 dotnet test
