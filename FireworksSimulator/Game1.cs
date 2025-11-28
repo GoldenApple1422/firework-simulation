@@ -250,7 +250,19 @@ public class Game1 : Game
     }
     private void HandleTarget()
     {
-
+        if (_keyboard.IsKeyClicked(Keys.Space))
+        {
+            float randLifespan = _rand.Next(50, 75);
+            float randX = _rand.Next(0, _screen.Width);
+            Vector origin = new Vector(randX, _screen.Height);
+            Vector direction = _target.Center - origin;
+            direction = Vector.Normalize(direction);
+            Vector launchVelocity = direction * 15f;
+            Colour c = new Colour(_rand.Next(0, 256), _rand.Next(0, 256), _rand.Next(0, 256));
+            IExplosionPattern eP = new ExplosionPattern();
+            IFirework f = FireworkFactory.CreateFireworkDisplay(randX, _screen.Height, randX, _screen.Height, c, randLifespan,eP, launchVelocity);
+            _fireworkEnv.AddFirework(f);
+        }
     }
 
     private void HandleRectangle()
