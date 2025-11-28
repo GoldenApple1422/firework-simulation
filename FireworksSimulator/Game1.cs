@@ -32,6 +32,8 @@ public class Game1 : Game
     SpriteFont _spriteFont;
 
     private int _gameScore = 0;
+
+    private ICircle _target;
     public Game1()
     {
         _graphics = new GraphicsDeviceManager(this);
@@ -83,7 +85,16 @@ public class Game1 : Game
             Exit();
         _mouse.Update();
         _keyboard.Update();
-        HandleSpace();
+        HandleMouse();
+        if(_target == null)
+        {
+           HandleSpace();
+        }
+        else
+        {
+            HandleTarget();
+        }
+        
         HandleCircle();
         HandleRectangle();
         HandleHexagone();
@@ -98,7 +109,25 @@ public class Game1 : Game
         _fireworkEnv.Clear();
         base.Update(gameTime);
     }
-
+    private void HandleMouse()
+    {
+        if (_mouse.IsLeftButtonClicked())
+        {
+            var pos = _mouse.GetScreenPosition(_screen);
+            if(_target == null && pos != null)
+            {
+                _target = _shapeFactory.CreateCircle(pos.Value.X, pos.Value.Y, 20, new Colour(100, 100, 100)); 
+            }else if (pos != null)
+            {
+                Vector v = new Vector(pos.Value.X, pos.Value.Y);
+                _target.Center =  v;
+            }
+        }else if (_mouse.IsRightButtonClicked())
+        {
+            _target = null;
+        }
+    }
+    //Checks if fireworks hit the rectangles
     private void CheckFireworkCollision()
     {
     foreach (var f in _fireworkEnv.Fireworks)
@@ -113,6 +142,7 @@ public class Game1 : Game
         }
         }
     }
+    //Handles the game controls
     public void HandleGame(GameTime gameTime)
     {
         if (_keyboard.IsKeyClicked(Keys.G))
@@ -218,6 +248,10 @@ public class Game1 : Game
             _fireworkEnv.AddFirework(f);
         }
     }
+    private void HandleTarget()
+    {
+
+    }
 
     private void HandleRectangle()
     {
@@ -276,7 +310,10 @@ public class Game1 : Game
         {
             _shapeRenderer.DrawShape(_gameRec);
         }
-        
+        if(_target != null)
+        {
+            _shapeRenderer.DrawShape(_target);
+        }
         foreach (IFirework f in _fireworkEnv.Fireworks)
         {
             if (!f.Launcher.Done)
