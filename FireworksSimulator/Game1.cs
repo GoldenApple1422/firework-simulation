@@ -29,6 +29,9 @@ public class Game1 : Game
     // https://gamedev.stackexchange.com/questions/81411/how-to-have-an-event-occur-after-x-seconds
     private const float _delay = 2;
     private float _remainingDelay = _delay;
+    SpriteFont _spriteFont;
+
+    private int _gameScore = 0;
     public Game1()
     {
         _graphics = new GraphicsDeviceManager(this);
@@ -46,6 +49,8 @@ public class Game1 : Game
     protected override void LoadContent()
 
     {
+        // _spriteFont = Content.Load<SpriteFont>("ScoreFont");
+
         _spriteBatch = new SpriteBatch(GraphicsDevice);
         _spriteRenderer = new SpritesRenderer(GraphicsDevice);
         _shapeRenderer = new ShapesRenderer(GraphicsDevice);
@@ -62,13 +67,14 @@ public class Game1 : Game
         _screen = new Screen(_renderTarget, GraphicsDevice);
         
         Colour c = new Colour(255, 255,255);
-        _gameRec = _shapeFactory.CreateRectangle(_screen.Width/2, 20, 50, 10, c );
+        _gameRec = _shapeFactory.CreateRectangle(_screen.Width/2, 35, 65, 15, c );
 
         _fireworkEnv = new FireworkEnvironment();
 
         _fadeTexture = new Texture2D(GraphicsDevice, 1, 1);
 
         _fadeTexture.SetData(new[] { Color.White });
+        _spriteFont = Content.Load<SpriteFont>("DefaultFont");
     }
 
     protected override void Update(GameTime gameTime)
@@ -101,6 +107,7 @@ public class Game1 : Game
         {
             if (HitRectangle(f.Launcher.Position))
             {
+                _gameScore ++;
                 f.Launcher.Done = true;
             }
         }
@@ -108,11 +115,11 @@ public class Game1 : Game
     }
     public void HandleGame(GameTime gameTime)
     {
-            if (_keyboard.IsKeyClicked(Keys.G))
-            {
-                _gameOn = !_gameOn;
-            }
-            if (_gameOn)
+        if (_keyboard.IsKeyClicked(Keys.G))
+        {
+            _gameOn = !_gameOn;
+        }
+        if (_gameOn)
         {
 
             HandleGameRec();
@@ -125,8 +132,10 @@ public class Game1 : Game
                 _remainingDelay = _delay;
                 HandleGameFirework();
             }
-
-            
+        }
+        else
+        {
+            _gameScore = 0;
         }
     }
 
@@ -261,11 +270,11 @@ public class Game1 : Game
         _spriteRenderer.Begin(true);
         _spriteRenderer.Draw(_fadeTexture, new Rectangle(0, 0, _screen.Width, _screen.Height), Color.Black * 0.1f);
         _spriteRenderer.End();
+       
         _shapeRenderer.Begin();
-
         if (_gameOn)
         {
-           _shapeRenderer.DrawShape(_gameRec); 
+            _shapeRenderer.DrawShape(_gameRec);
         }
         
         foreach (IFirework f in _fireworkEnv.Fireworks)
@@ -287,6 +296,12 @@ public class Game1 : Game
 
         _shapeRenderer.End();
         // TODO: Add your drawing code here
+         if (_gameOn)
+        {
+            _spriteBatch.Begin();
+            _spriteBatch.DrawString(_spriteFont,_gameScore.ToString(), new Vector2(50, 50), Color.Aqua);
+            _spriteBatch.End(); 
+        }
         _screen.UnSet();
         _screen.Present(_spriteRenderer);
         base.Draw(gameTime);
