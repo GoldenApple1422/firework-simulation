@@ -29,6 +29,11 @@ public class Game1 : Game
     // https://gamedev.stackexchange.com/questions/81411/how-to-have-an-event-occur-after-x-seconds
     private const float _delay = 2;
     private float _remainingDelay = _delay;
+    SpriteFont _spriteFont;
+
+    private int _gameScore = 0;
+
+    private ICircle _target;
     public Game1()
     {
         _graphics = new GraphicsDeviceManager(this);
@@ -46,6 +51,8 @@ public class Game1 : Game
     protected override void LoadContent()
 
     {
+        // _spriteFont = Content.Load<SpriteFont>("ScoreFont");
+
         _spriteBatch = new SpriteBatch(GraphicsDevice);
         _spriteRenderer = new SpritesRenderer(GraphicsDevice);
         _shapeRenderer = new ShapesRenderer(GraphicsDevice);
@@ -62,13 +69,14 @@ public class Game1 : Game
         _screen = new Screen(_renderTarget, GraphicsDevice);
         
         Colour c = new Colour(255, 255,255);
-        _gameRec = _shapeFactory.CreateRectangle(_screen.Width/2, 20, 50, 10, c );
+        _gameRec = _shapeFactory.CreateRectangle(_screen.Width/2, 35, 65, 15, c );
 
         _fireworkEnv = new FireworkEnvironment();
 
         _fadeTexture = new Texture2D(GraphicsDevice, 1, 1);
 
         _fadeTexture.SetData(new[] { Color.White });
+        _spriteFont = Content.Load<SpriteFont>("DefaultFont");
     }
 
     protected override void Update(GameTime gameTime)
@@ -77,7 +85,16 @@ public class Game1 : Game
             Exit();
         _mouse.Update();
         _keyboard.Update();
-        HandleSpace();
+        HandleMouse();
+        if(_target == null)
+        {
+           HandleSpace();
+        }
+        else
+        {
+            HandleTarget();
+        }
+        
         HandleCircle();
         HandleRectangle();
         HandleHexagone();
@@ -92,7 +109,25 @@ public class Game1 : Game
         _fireworkEnv.Clear();
         base.Update(gameTime);
     }
-
+    private void HandleMouse()
+    {
+        if (_mouse.IsLeftButtonClicked())
+        {
+            var pos = _mouse.GetScreenPosition(_screen);
+            if(_target == null && pos != null)
+            {
+                _target = _shapeFactory.CreateCircle(pos.Value.X, pos.Value.Y, 20, new Colour(100, 100, 100)); 
+            }else if (pos != null)
+            {
+                Vector v = new Vector(pos.Value.X, pos.Value.Y);
+                _target.Center =  v;
+            }
+        }else if (_mouse.IsRightButtonClicked())
+        {
+            _target = null;
+        }
+    }
+    //Checks if fireworks hit the rectangles
     private void CheckFireworkCollision()
     {
     foreach (var f in _fireworkEnv.Fireworks)
@@ -101,18 +136,20 @@ public class Game1 : Game
         {
             if (HitRectangle(f.Launcher.Position))
             {
+                _gameScore ++;
                 f.Launcher.Done = true;
             }
         }
         }
     }
+    //Handles the game controls
     public void HandleGame(GameTime gameTime)
     {
-            if (_keyboard.IsKeyClicked(Keys.G))
-            {
-                _gameOn = !_gameOn;
-            }
-            if (_gameOn)
+        if (_keyboard.IsKeyClicked(Keys.G))
+        {
+            _gameOn = !_gameOn;
+        }
+        if (_gameOn)
         {
 
             HandleGameRec();
@@ -125,8 +162,10 @@ public class Game1 : Game
                 _remainingDelay = _delay;
                 HandleGameFirework();
             }
-
-            
+        }
+        else
+        {
+            _gameScore = 0;
         }
     }
 
@@ -209,6 +248,22 @@ public class Game1 : Game
             _fireworkEnv.AddFirework(f);
         }
     }
+    private void HandleTarget()
+    {
+        if (_keyboard.IsKeyClicked(Keys.Space))
+        {
+            float randLifespan = _rand.Next(50, 75);
+            float randX = _rand.Next(0, _screen.Width);
+            Vector origin = new Vector(randX, _screen.Height);
+            Vector direction = _target.Center - origin;
+            direction = Vector.Normalize(direction);
+            Vector launchVelocity = direction * 15f;
+            Colour c = new Colour(_rand.Next(0, 256), _rand.Next(0, 256), _rand.Next(0, 256));
+            IExplosionPattern eP = new ExplosionPattern();
+            IFirework f = FireworkFactory.CreateFireworkDisplay(randX, _screen.Height, randX, _screen.Height, c, randLifespan,eP, launchVelocity);
+            _fireworkEnv.AddFirework(f);
+        }
+    }
 
     private void HandleRectangle()
     {
@@ -261,13 +316,16 @@ public class Game1 : Game
         _spriteRenderer.Begin(true);
         _spriteRenderer.Draw(_fadeTexture, new Rectangle(0, 0, _screen.Width, _screen.Height), Color.Black * 0.1f);
         _spriteRenderer.End();
+       
         _shapeRenderer.Begin();
-
         if (_gameOn)
         {
-           _shapeRenderer.DrawShape(_gameRec); 
+            _shapeRenderer.DrawShape(_gameRec);
         }
-        
+        if(_target != null)
+        {
+            _shapeRenderer.DrawShape(_target);
+        }
         foreach (IFirework f in _fireworkEnv.Fireworks)
         {
             if (!f.Launcher.Done)
@@ -287,6 +345,12 @@ public class Game1 : Game
 
         _shapeRenderer.End();
         // TODO: Add your drawing code here
+         if (_gameOn)
+        {
+            _spriteBatch.Begin();
+            _spriteBatch.DrawString(_spriteFont,_gameScore.ToString(), new Vector2(50, 50), Color.Aqua);
+            _spriteBatch.End(); 
+        }
         _screen.UnSet();
         _screen.Present(_spriteRenderer);
         base.Draw(gameTime);
