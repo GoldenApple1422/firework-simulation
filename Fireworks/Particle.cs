@@ -44,9 +44,10 @@ internal class Particle : IParticle
     }
     public void Update()
     {
-        Velocity = new Vector(Acceleration.X + Velocity.X, Acceleration.Y + Velocity.Y);
-        Position = new Vector(Velocity.X + Position.X, Velocity.Y + Position.Y);
-        Circle.Center = new Vector(Position.X, Position.Y);
+        //Used the Vector operators instead
+        Velocity += Acceleration;
+        Position += Velocity;
+        Circle.Center = Position;
         if(Lifespan  > 0) Lifespan--;
         if(Lifespan <= 0) Done = true;
     }

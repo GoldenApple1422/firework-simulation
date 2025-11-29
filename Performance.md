@@ -20,3 +20,10 @@ public void Update()
 ![alt text](image-3.png)
 
 **In debug time, the results were slighty better, however in release the results where worse. I think this is because the number of fireworks are so little, that Parallel.ForEach is creating more work than necessary, and because Release is doing more optimization, which does more work then the fireworks**
+
+##### Improvement 2: Adding Vector Operators to Particle class
+
+![alt text](image-4.png)
+![alt text](image-5.png)
+
+**I do not think this made substantial improvement, but it did make the code cleaner**
