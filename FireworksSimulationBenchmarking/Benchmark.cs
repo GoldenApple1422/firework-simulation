@@ -10,22 +10,22 @@ public class Benchmark
     {
         ShapesFactory s = new ShapesFactory();
         ICircle c = s.CreateCircle(50, 50, 100, new Colour(100, 100, 100));
-        IExplosionPattern pattern = new ShapeExplosionPattern(c);
         FireworkEnvironment env = new FireworkEnvironment();
         int n = 50;
         int n2 = 25;
-        BenchEnv(pattern, env, n);
+        BenchEnv(env, n, c);
         env.Fireworks.Clear();
-        BenchEnv(pattern, env, n2);
+        BenchEnv(env, n2, c);
     }
 
-    private static void BenchEnv(IExplosionPattern pattern, FireworkEnvironment env, int n)
+    private static void BenchEnv(FireworkEnvironment env, int n, ICircle c)
     {
         Console.WriteLine($"Benching how long it takes to add {n} fireworks");
         Bench(() =>
         {
             for (int i = 0; i < n; i++)
             {
+                IExplosionPattern pattern = new ShapeExplosionPattern(c);
                 IFirework nF = FireworkFactory.CreateFirework(50, 50, new Colour(100, 100, 100), pattern);
                 env.AddFirework(nF);
             }
