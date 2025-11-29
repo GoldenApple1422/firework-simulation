@@ -9,12 +9,11 @@ public class FireworkEnvironment
         f.Launch();
         Fireworks.Add(f);
     }
+
     public void Update()
     {
-        foreach (IFirework f in Fireworks)
-        {
-            f.Update();
-        }
+        //Added Parallel Updating to each firework, since they are independant
+        Parallel.ForEach(Fireworks, f => f.Update());
     }
     public void Clear()
     {
